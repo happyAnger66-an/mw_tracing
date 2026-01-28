@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.20)
 project(mw_tracing)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -11,12 +11,28 @@ find_package(ament_cmake REQUIRED)
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
 
-add_executable(test_static_trace src/test_static_trace.cpp)
+add_executable(${PROJECT_NAME} src/test_static_trace.cpp)
 
-target_include_directories(test_static_trace PUBLIC
+target_include_directories(${PROJECT_NAME} PUBLIC
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/>"
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include/>"
   "$<INSTALL_INTERFACE:include/${PROJECT_NAME}>")
+
+install(
+  TARGETS ${PROJECT_NAME}
+  EXPORT ${PROJECT_NAME}# 修改这里！
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION bin
+)
+
+install(
+  DIRECTORY include/ 
+  DESTINATION include/
+)
+
+ament_export_include_directories("${CMAKE_CURRENT_SOURCE_DIR}/include")
+ament_export_targets(${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -31,8 +47,3 @@ if(BUILD_TESTING)
 endif()
 
 ament_package()
-
-install(
-  DIRECTORY include/ 
-  DESTINATION include/
-)
