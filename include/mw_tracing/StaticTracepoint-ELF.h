@@ -17,7 +17,7 @@
 #pragma once
 
 // clang-format off
-#include <cstddef>
+//#include <cstddef>
 
 // Default constraint for the probe arguments as operands.
 #ifndef MW_SDT_ARG_CONSTRAINT
